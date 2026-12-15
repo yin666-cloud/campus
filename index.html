@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>校园生活服务</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   
     html,body{width:100%;background:#fff;overflow-x:hidden}
+  html,body{touch-action:manipulation;-ms-touch-action:manipulation;-webkit-touch-callout:none}
   html{overflow-y:auto;-webkit-text-size-adjust:100%}
   body{
     overflow-y:auto;
@@ -241,7 +242,7 @@
       <div class="info">
         <div class="row">
           <span class="k">学工号</span>
-          <span class="v" id="vId">321283200705183630</span>
+          <span class="v" id="vId">321283200406173630</span>
         </div>
         <div class="row">
           <span class="k">部门</span>
@@ -422,7 +423,7 @@
     };
     var fields = [
       { el: document.getElementById('vName'), full: '印健浩' },
-      { el: document.getElementById('vId'), full: '321283200705183630' },
+      { el: document.getElementById('vId'), full: '321283200406173630' },
       { el: document.getElementById('vDept'), full: '江苏省交通技师学院-代课老师' },
       { el: document.getElementById('vBal'), full: '¥986.00' }
     ];
@@ -507,7 +508,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         </div>
         <div class="ccp-id">
           <span class="ccp-name">印健浩</span>
-          <span class="ccp-no">321283200705183630</span>
+          <span class="ccp-no">321283200406173630</span>
         </div>
         <div class="ccp-qr" id="ccpQr"></div>
         <div class="ccp-note">
@@ -539,7 +540,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function rnd(n){var s='',i;for(i=0;i<n;i++){s+=Math.floor(Math.random()*10);}return s;}
   function token(){
-    return 'YJHJ' + '321283200705183630' + rnd(12);
+    return 'YJHJ' + '321283200406173630' + rnd(12);
   }
   function draw(){
     try{
@@ -569,6 +570,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   qrEl.addEventListener('click',draw);
 })();
 
+</script>
+<script>
+/* 禁止双击/双指缩放页面（iOS Safari 会忽略 user-scalable=no，需脚本兜底） */
+(function(){
+  var lastEnd=0;
+  function stop(e){ if(e.cancelable){ e.preventDefault(); } }
+  document.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(e.touches && e.touches.length>0){ return; }
+    if(now-lastEnd<=350){ stop(e); }
+    lastEnd=now;
+  },{passive:false});
+  document.addEventListener('gesturestart',stop,{passive:false});
+  document.addEventListener('gesturechange',stop,{passive:false});
+  document.addEventListener('gestureend',stop,{passive:false});
+  document.addEventListener('dblclick',stop,{passive:false});
+  document.addEventListener('touchstart',function(e){
+    if(e.touches && e.touches.length>1){ stop(e); }
+  },{passive:false});
+  /* 桌面端 Ctrl+滚轮/Ctrl +/- 也不缩放 */
+  window.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey) && ['+','-','=','0'].indexOf(e.key)>-1){ e.preventDefault(); }
+  },{passive:false});
+  window.addEventListener('wheel',function(e){ if(e.ctrlKey){ e.preventDefault(); } },{passive:false});
+})();
 </script>
 </body>
 </html>
