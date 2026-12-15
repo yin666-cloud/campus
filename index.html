@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>校园生活服务</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;background:#fff;overflow-x:hidden}
+  html{overflow-y:auto;-webkit-text-size-adjust:100%}
+  body{
+    overflow-y:auto;
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;
+    -webkit-font-smoothing:antialiased;color:#222;
+  }
+  .page{width:100%;max-width:480px;margin:0 auto;padding:0 0 34px;overflow-x:hidden}
+
+  /* ===== 标题栏 ===== */
+  .hdr{position:relative;display:flex;align-items:center;height:58px;padding:0 16px}
+  .back{width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;cursor:pointer}
+  .back svg{width:23px;height:23px;display:block;fill:none;stroke:#1e1e1e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .back:active{opacity:.6}
+  .ttl{
+    position:absolute;left:0;right:0;text-align:center;pointer-events:none;
+    font-size:18px;font-weight:600;color:#111;letter-spacing:.6px;
+  }
+  .acts{margin-left:auto;display:flex;align-items:center;gap:15px}
+  .acts svg{width:21px;height:21px;display:block;fill:none;stroke:#1e1e1e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .acts .dots{width:21px;height:21px}
+  .acts .dots circle{fill:#1e1e1e;stroke:none}
+
+  /* ===== 用户卡片 ===== */
+  .card{
+    margin:4px 18px 0;border-radius:14px;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#42AE76 0%,#55C295 52%,#6ED5B4 100%);
+    box-shadow:0 8px 20px rgba(66,174,118,.24);
+  }
+  .card-main{padding:24px 22px 20px}
+  .card-top{display:flex;align-items:center;justify-content:space-between}
+  .school{display:flex;align-items:center;gap:7px;min-width:0}
+  .logo{width:24px;height:24px;flex:0 0 auto;display:block;border-radius:50%}
+  .school-name{font-size:12.6px;font-weight:500;color:#fff;letter-spacing:.3px;white-space:nowrap}
+  .center-link{font-size:11.6px;color:rgba(255,255,255,.96);white-space:nowrap;flex:0 0 auto}
+  .center-link .gt{font-family:Arial,sans-serif;font-size:12px;opacity:.9;margin-left:1px}
+
+  .name-row{display:flex;align-items:center;margin-top:28px}
+  .user-name{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:1px;min-width:60px}
+  .eye{
+    margin:-10px -14px -10px 8px;flex:0 0 auto;
+    width:40px;height:40px;padding:0;border:none;background:none;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;position:relative;z-index:3;
+    pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .eye svg{
+    width:21px;height:21px;display:block;pointer-events:none;
+    fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .eye .eye-off{display:none}
+  .card.masked .eye .eye-open{display:none}
+  .card.masked .eye .eye-off{display:block}
+  .eye:active{opacity:.7}
+  .tag{
+    margin-left:12px;height:20px;padding:0 9px;border-radius:10px;
+    background:#fff;color:#2E9C6B;font-size:11px;line-height:20px;font-weight:500;
+    letter-spacing:.4px;white-space:nowrap;box-shadow:0 1px 3px rgba(40,120,90,.12);
+  }
+
+  .info{margin-top:24px;font-size:13.4px;line-height:1.5}
+  .info .row{display:flex;align-items:flex-start;margin-top:8px}
+  .info .row:first-child{margin-top:0}
+  .info .k{flex:0 0 auto;width:52px;color:rgba(255,255,255,.84);letter-spacing:.5px}
+  .info .v{color:#fff;letter-spacing:.2px;word-break:break-all}
+
+  .balance{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 22px;background:linear-gradient(180deg,#EAF7EF 0%,#DFF3E7 100%);
+  }
+  .bal-left{display:flex;align-items:baseline}
+  .bal-k{font-size:12px;color:#3a4a41;letter-spacing:.4px}
+  .bal-v{font-size:19px;font-weight:700;margin-left:9px;letter-spacing:.3px;color:#16352a;font-variant-numeric:tabular-nums}
+  .recharge{
+    height:30px;padding:0 17px;border-radius:15px;background:#fff;color:#2E9C6B;
+    border:1px solid rgba(46,156,107,.32);
+    font-size:14px;font-weight:500;letter-spacing:.5px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(40,120,90,.16);cursor:pointer;user-select:none;
+  }
+  .recharge:active{background:#f4fdf8}
+
+  /* ===== 两个快捷按钮 ===== */
+  .quick{display:flex;gap:14px;margin:27px 18px 0}
+  .q-btn{
+    flex:1 1 0;height:91px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    color:#fff;font-size:15.5px;font-weight:500;letter-spacing:1px;
+    cursor:pointer;user-select:none;
+  }
+  .q-btn svg{width:40px;height:40px;display:block;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .q-btn.green{background:linear-gradient(135deg,#5AD79D 0%,#3FC487 100%);box-shadow:0 6px 14px rgba(63,196,135,.3)}
+  .q-btn.orange{background:linear-gradient(135deg,#FBA65C 0%,#F58A31 100%);box-shadow:0 6px 14px rgba(245,138,49,.3)}
+  .q-btn:active{filter:brightness(.96)}
+
+  /* ===== 服务网格 ===== */
+  .grid{
+    margin:24px 14px 0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    row-gap:28px;
+  }
+  .g-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none}
+  .g-item:active{opacity:.6}
+  .g-item svg{
+    width:42px;height:42px;display:block;fill:none;
+    stroke:#2FA772;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .g-item span{
+    margin-top:13px;font-size:13px;line-height:1;color:#3d3d3d;
+    letter-spacing:.1px;white-space:nowrap;
+  }
+
+  /* ===== 消息通知栏 ===== */
+  .msg{
+    margin:28px 18px 0;height:54px;border-radius:12px;background:#fff;
+    box-shadow:0 4px 14px rgba(120,140,130,.13);
+    display:flex;align-items:center;padding:0 16px;cursor:pointer;user-select:none;
+  }
+  .msg:active{background:#fafcff}
+  .msg .bell{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:#3F8CEB;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .msg .txt{margin-left:10px;font-size:15px;font-weight:500;color:#1f1f1f}
+  .msg .chev{margin-left:auto;width:16px;height:16px;flex:0 0 auto;fill:none;stroke:#a6adb8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  @media (max-width:359px){
+    .card-main{padding:16px 16px 18px}
+    .balance{padding:12px 16px}
+    .g-item svg{width:38px;height:38px}
+    .g-item span{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 标题栏 -->
+  <div class="hdr">
+    <button class="back" type="button" aria-label="返回">
+      <svg viewBox="0 0 32 32">
+        <rect x="4.6" y="7.6" width="22.8" height="16.8" rx="4.2"/>
+        <path d="M18.4 12.4 13 16l5.4 3.6"/>
+      </svg>
+    </button>
+    <div class="ttl">校园生活服务</div>
+    <div class="acts">
+      <svg class="dots" viewBox="0 0 21 21">
+        <circle cx="4.4" cy="10.5" r="1.75"/>
+        <circle cx="10.5" cy="10.5" r="1.75"/>
+        <circle cx="16.6" cy="10.5" r="1.75"/>
+      </svg>
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.1"/>
+        <path d="M19.2 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.46v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.46 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.46-.97h-.17a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.46-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a1.94 1.94 0 1 1 2.74-2.74l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.46v-.17a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.46 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.46.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.46.97z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 用户卡片 -->
+  <div class="card">
+    <div class="card-main">
+      <div class="card-top">
+        <div class="school">
+          <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="22" fill="#ffffff"/>
+            <circle cx="22" cy="22" r="19.2" fill="none" stroke="#2E9C6B" stroke-width="1.4"/>
+            <path d="M22 9.6c3.2 3.9 3.2 21 0 24.8-3.2-3.9-3.2-21 0-24.8z" fill="#2E9C6B"/>
+            <path d="M9.6 22c3.9-3.2 21-3.2 24.8 0-3.9 3.2-21 3.2-24.8 0z" fill="#5EC89B"/>
+            <circle cx="22" cy="22" r="3.2" fill="#ffffff"/>
+          </svg>
+          <span class="school-name">江苏省交通技师学院</span>
+        </div>
+        <div class="center-link">个人中心<span class="gt">&gt;</span></div>
+      </div>
+
+      <div class="name-row">
+        <span class="user-name" id="vName">印健浩</span>
+        <span class="tag">临时</span>
+        <button class="eye" id="eyeBtn" type="button" aria-label="显示或隐藏个人信息" aria-pressed="false">
+          <svg class="eye-open" viewBox="0 0 24 24">
+            <path d="M2.2 12S5.8 5.6 12 5.6 21.8 12 21.8 12 18.2 18.4 12 18.4 2.2 12 2.2 12z"/>
+            <circle cx="12" cy="12" r="3.1"/>
+          </svg>
+          <svg class="eye-off" viewBox="0 0 24 24">
+            <path d="M4.6 8.1C3.1 9.6 2.2 12 2.2 12S5.8 18.4 12 18.4c1.6 0 3-.5 4.2-1.2"/>
+            <path d="M9.6 6.1c.77-.3 1.58-.5 2.4-.5 6.2 0 9.8 6.4 9.8 6.4s-1.05 2.2-2.9 4"/>
+            <path d="M9.9 9.9a3.1 3.1 0 0 0 4.3 4.3"/>
+            <path d="M3.4 3.4 20.6 20.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="info">
+        <div class="row">
+          <span class="k">学工号</span>
+          <span class="v" id="vId">321283200705183630</span>
+        </div>
+        <div class="row">
+          <span class="k">部门</span>
+          <span class="v" id="vDept">江苏省交通技师学院-代课老师</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="balance">
+      <div class="bal-left">
+        <span class="bal-k">账户余额</span>
+        <span class="bal-v" id="vBal">¥986.00</span>
+      </div>
+      <div class="recharge">充值</div>
+    </div>
+  </div>
+
+  <!-- 快捷按钮 -->
+  <div class="quick">
+    <div class="q-btn green">
+      <svg viewBox="0 0 32 32">
+        <path d="M5 11.5V7.4A2.4 2.4 0 0 1 7.4 5H11.5"/>
+        <path d="M20.5 5h4.1A2.4 2.4 0 0 1 27 7.4v4.1"/>
+        <path d="M27 20.5v4.1A2.4 2.4 0 0 1 24.6 27h-4.1"/>
+        <path d="M11.5 27H7.4A2.4 2.4 0 0 1 5 24.6v-4.1"/>
+        <path d="M5.6 16h20.8"/>
+      </svg>
+      <span>扫一扫</span>
+    </div>
+    <div class="q-btn orange">
+      <svg viewBox="0 0 32 32">
+        <rect x="5" y="5" width="8.4" height="8.4" rx="1.6"/>
+        <rect x="18.6" y="5" width="8.4" height="8.4" rx="1.6"/>
+        <rect x="5" y="18.6" width="8.4" height="8.4" rx="1.6"/>
+        <path d="M18.6 18.6h3.4v3.4h-3.4z"/>
+        <path d="M25.4 18.6h1.6v1.6"/>
+        <path d="M18.6 25.6v1.4h1.6"/>
+        <path d="M24 24h3v3h-3z"/>
+      </svg>
+      <span>校园码</span>
+    </div>
+  </div>
+
+  <!-- 服务网格 11 项 -->
+  <div class="grid">
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <rect x="3.4" y="9.2" width="25.2" height="14.8" rx="3"/>
+        <path d="M3.4 13.8h25.2"/>
+        <path d="M16.9 16.2 14.3 20.4h2.4l-.6 3.2 3.1-4.4h-2.4z"/>
+      </svg>
+      <span>校园卡充值</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <path d="M18.6 3.6 9.4 17.4h6.3l-1.1 11 9.4-14.1h-6.3z"/>
+      </svg>
+      <span>缴电费</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <path d="M9.6 5.4 16 13.2l6.4-7.8"/>
+        <path d="M16 13.2v8.6"/>
+        <path d="M11.2 14.6h9.6"/>
+        <path d="M11.2 18.2h9.6"/>
+        <path d="M6.6 26.4h18.8"/>
+      </svg>
+      <span>交易记录</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <rect x="2.6" y="7.6" width="18.6" height="13" rx="2.4"/>
+        <path d="M2.6 11.8h18.6"/>
+        <path d="M7.4 16.6h5"/>
+        <rect x="17.6" y="18.4" width="11.4" height="8.6" rx="2.2"/>
+        <path d="M20.4 18.4v-2.2a2.9 2.9 0 0 1 5.8 0v2.2"/>
+      </svg>
+      <span>卡挂失</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <rect x="8.8" y="3" width="14.4" height="26" rx="3.2"/>
+        <path d="M13.4 6.6h5.2"/>
+        <path d="M14.4 24.6h3.2"/>
+      </svg>
+      <span>手机</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <circle cx="16" cy="13.4" r="7.6"/>
+        <circle cx="16" cy="12" r="1.9"/>
+        <path d="M16 14.1v3.6"/>
+        <path d="M10.4 27h11.2"/>
+      </svg>
+      <span>密码修改</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <ellipse cx="16" cy="7.6" rx="8.6" ry="3.4"/>
+        <path d="M7.4 7.6v6.2c0 1.9 3.85 3.4 8.6 3.4s8.6-1.5 8.6-3.4V7.6"/>
+        <path d="M7.4 13.8v6.2c0 1.9 3.85 3.4 8.6 3.4s8.6-1.5 8.6-3.4v-6.2"/>
+        <path d="M7.4 20v3.6c0 1.9 3.85 3.4 8.6 3.4s8.6-1.5 8.6-3.4V20"/>
+      </svg>
+      <span>限额修改</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <path d="M5 11V7.6A2.6 2.6 0 0 1 7.6 5H11"/>
+        <path d="M21 5h3.4A2.6 2.6 0 0 1 27 7.6V11"/>
+        <path d="M27 21v3.4A2.6 2.6 0 0 1 24.4 27H21"/>
+        <path d="M11 27H7.6A2.6 2.6 0 0 1 5 24.4V21"/>
+        <circle cx="16" cy="16" r="5.2"/>
+        <path d="M13.4 16.6c.8 1 1.6 1.5 2.6 1.5s1.8-.5 2.6-1.5"/>
+        <path d="M14.1 14.2h.02M17.9 14.2h.02"/>
+      </svg>
+      <span>人脸采集</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <rect x="2.6" y="7.4" width="17" height="12.2" rx="2.4"/>
+        <path d="M2.6 11.2h17"/>
+        <path d="M6.6 15.4h4.4"/>
+        <rect x="20.2" y="19" width="8.6" height="6.8" rx="2"/>
+        <path d="M22 19v-2a2.7 2.7 0 0 1 5.2.9"/>
+        <path d="M24.5 21.6v1.8"/>
+      </svg>
+      <span>解绑</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <path d="M6.4 8.4h6.2v5.2H6.4z"/>
+        <path d="M12.6 11h4.2"/>
+        <path d="M16.8 11v2.6"/>
+        <rect x="7.6" y="15.4" width="16.8" height="13" rx="2.8"/>
+        <path d="M7.6 19.4h16.8"/>
+        <circle cx="16" cy="24.4" r="3.6"/>
+        <path d="M10.2 17.4h.02M12.6 17.4h.02"/>
+      </svg>
+      <span>用水洗衣</span>
+    </div>
+    <div class="g-item">
+      <svg viewBox="0 0 32 32">
+        <rect x="4.2" y="4.2" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="12.8" y="4.2" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="21.4" y="4.2" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="4.2" y="12.8" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="12.8" y="12.8" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="21.4" y="12.8" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="4.2" y="21.4" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="12.8" y="21.4" width="6.4" height="6.4" rx="1.5"/>
+        <rect x="21.4" y="21.4" width="6.4" height="6.4" rx="1.5"/>
+      </svg>
+      <span>全部应用</span>
+    </div>
+  </div>
+
+  <!-- 消息通知 -->
+  <div class="msg">
+    <svg class="bell" viewBox="0 0 32 32">
+      <path d="M16 4.4a6.6 6.6 0 0 0-6.6 6.6v4.3L7.2 19.2h17.6l-2.2-3.9V11A6.6 6.6 0 0 0 16 4.4z"/>
+      <path d="M13.4 22.4a2.6 2.6 0 0 0 5.2 0"/>
+    </svg>
+    <span class="txt">消息通知</span>
+    <svg class="chev" viewBox="0 0 16 16"><path d="M5.6 3 10.4 8l-4.8 5"/></svg>
+  </div>
+
+  <script>
+  (function () {
+    var card = document.querySelector('.card');
+    var btn = document.getElementById('eyeBtn');
+    if (!card || !btn) return;
+
+    var mask = function (s) { return new Array(s.length + 1).join('*'); };
+    var nameMask = function (s) {
+      if (s.length <= 1) return '*';
+      if (s.length === 2) return s.charAt(0) + '*';
+      return s.charAt(0) + new Array(s.length - 1).join('*') + s.charAt(s.length - 1);
+    };
+    var fields = [
+      { el: document.getElementById('vName'), full: '印健浩' },
+      { el: document.getElementById('vId'), full: '321283200705183630' },
+      { el: document.getElementById('vDept'), full: '江苏省交通技师学院-代课老师' },
+      { el: document.getElementById('vBal'), full: '¥986.00' }
+    ];
+
+    var masked = false;
+    function apply() {
+      card.classList.toggle('masked', masked);
+      btn.setAttribute('aria-pressed', masked ? 'true' : 'false');
+      fields.forEach(function (f) {
+        if (!f.el) return;
+        if (masked) {
+          if (f.el.id === 'vBal') {
+            f.el.textContent = '¥***';
+          } else if (f.el.id === 'vName') {
+            f.el.textContent = nameMask(f.full);
+          } else {
+            f.el.textContent = mask(f.full);
+          }
+          f.el.title = '';
+        } else {
+          f.el.textContent = f.full;
+        }
+      });
+    }
+
+    var last = 0;
+    function toggle(e) {
+      var now = Date.now();
+      if (now - last < 300) return;
+      last = now;
+      if (e && e.cancelable) e.preventDefault();
+      masked = !masked;
+      apply();
+      if (e && e.type === 'touchend' && btn.blur) btn.blur();
+    }
+
+    btn.addEventListener('touchend', toggle, { passive: false });
+    btn.addEventListener('click', function (e) {
+      if (Date.now() - last < 300) { e.preventDefault(); return; }
+      toggle(e);
+    }, false);
+
+    apply();
+  })();
+  </script>
+</div>
+</body>
+</html>
