@@ -38,9 +38,9 @@
   }
   .card-main{padding:24px 22px 20px}
   .card-top{display:flex;align-items:center;justify-content:space-between}
-  .school{display:flex;align-items:center;gap:7px;min-width:0}
-  .logo{width:24px;height:24px;flex:0 0 auto;display:block;border-radius:50%}
-  .school-name{font-size:12.6px;font-weight:500;color:#fff;letter-spacing:.3px;white-space:nowrap}
+  .school{display:flex;align-items:center;gap:8px;min-width:0}
+  .logo{width:26px;height:26px;flex:0 0 auto;display:block;border-radius:0;object-fit:contain}
+  .school-name{font-size:13.8px;font-weight:600;color:#fff;letter-spacing:.4px;white-space:nowrap}
   .center-link{font-size:11.6px;color:rgba(255,255,255,.96);white-space:nowrap;flex:0 0 auto}
   .center-link .gt{font-family:Arial,sans-serif;font-size:12px;opacity:.9;margin-left:1px}
 
@@ -75,17 +75,17 @@
 
   .balance{
     display:flex;align-items:center;justify-content:space-between;
-    padding:12px 22px;background:linear-gradient(180deg,#EAF7EF 0%,#DFF3E7 100%);
+    padding:13px 22px;background:transparent;
   }
   .bal-left{display:flex;align-items:baseline}
-  .bal-k{font-size:12px;color:#3a4a41;letter-spacing:.4px}
-  .bal-v{font-size:19px;font-weight:700;margin-left:9px;letter-spacing:.3px;color:#16352a;font-variant-numeric:tabular-nums}
+  .bal-k{font-size:12px;color:rgba(255,255,255,.92);letter-spacing:.4px}
+  .bal-v{font-size:19px;font-weight:700;margin-left:9px;letter-spacing:.3px;color:#fff;font-variant-numeric:tabular-nums}
   .recharge{
-    height:30px;padding:0 17px;border-radius:15px;background:#fff;color:#2E9C6B;
-    border:1px solid rgba(46,156,107,.32);
+    height:30px;padding:0 17px;border-radius:15px;background:#fff;color:#52C79C;
+    border:1px solid rgba(255,255,255,.9);
     font-size:14px;font-weight:500;letter-spacing:.5px;
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 6px rgba(40,120,90,.16);cursor:pointer;user-select:none;
+    box-shadow:0 2px 6px rgba(40,120,90,.14);cursor:pointer;user-select:none;
   }
   .recharge:active{background:#f4fdf8}
 
@@ -168,13 +168,7 @@
     <div class="card-main">
       <div class="card-top">
         <div class="school">
-          <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
-            <circle cx="22" cy="22" r="22" fill="#ffffff"/>
-            <circle cx="22" cy="22" r="19.2" fill="none" stroke="#2E9C6B" stroke-width="1.4"/>
-            <path d="M22 9.6c3.2 3.9 3.2 21 0 24.8-3.2-3.9-3.2-21 0-24.8z" fill="#2E9C6B"/>
-            <path d="M9.6 22c3.9-3.2 21-3.2 24.8 0-3.9 3.2-21 3.2-24.8 0z" fill="#5EC89B"/>
-            <circle cx="22" cy="22" r="3.2" fill="#ffffff"/>
-          </svg>
+          <img class="logo" src="data:image/png;base64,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" alt="">
           <span class="school-name">江苏省交通技师学院</span>
         </div>
         <div class="center-link">个人中心<span class="gt">&gt;</span></div>
